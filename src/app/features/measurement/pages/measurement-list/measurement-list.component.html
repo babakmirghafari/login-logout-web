@@ -1,0 +1,93 @@
+<div class="measurement-list">
+  <div class="page-header">
+    <h2 class="page-title">{{ 'feature.measurement.page_title' | translate }}</h2>
+    <p class="page-desc">{{ 'feature.measurement.page_desc' | translate }}</p>
+  </div>
+
+  <!-- Statistics -->
+  <div class="stats-grid-3">
+    <div class="stat-card">
+      <div class="stat-header">
+        <span class="stat-label">{{ 'feature.measurement.total_measurements' | translate }}</span>
+        <div class="stat-icon-wrapper bg-blue">
+          <i class="fa fa-ruler"></i>
+        </div>
+      </div>
+      <div class="stat-value">{{ measurements.length }}</div>
+    </div>
+  </div>
+
+  <!-- Measurement Table -->
+  <div class="card">
+    <div class="table-header">
+      <div>
+        <h3 class="card-title">{{ 'feature.measurement.measurement_units' | translate }}</h3>
+        <p class="card-desc">{{ 'feature.measurement.measurement_units_desc' | translate }}</p>
+      </div>
+      <div class="table-header-actions">
+        <div class="search-wrapper">
+          <i class="fa fa-search"></i>
+          <input
+            type="text"
+            [placeholder]="'feature.measurement.search_placeholder' | translate"
+            [(ngModel)]="searchTerm"
+          />
+        </div>
+        <button class="btn btn-blue" (click)="onAdd()">
+          <i class="fa fa-plus"></i>
+          {{ 'common.add_new' | translate }}
+        </button>
+      </div>
+    </div>
+    <div class="card-content">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>{{ 'feature.measurement.code' | translate }}</th>
+            <th>{{ 'feature.measurement.name' | translate }}</th>
+            <th>{{ 'feature.measurement.description' | translate }}</th>
+            <th>{{ 'feature.measurement.created_at' | translate }}</th>
+            <th class="text-right">{{ 'common.actions' | translate }}</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let measurement of filteredMeasurements">
+            <td class="font-medium">{{ measurement.code }}</td>
+            <td>{{ measurement.name }}</td>
+            <td class="truncate">{{ measurement.description }}</td>
+            <td>{{ measurement.createdAt }}</td>
+            <td class="text-right">
+              <div class="table-actions">
+                <button class="btn btn-sm btn-outline btn-blue-outline" (click)="onEdit(measurement.id)">
+                  <i class="fa fa-pen"></i>
+                  {{ 'common.edit' | translate }}
+                </button>
+                <button class="btn btn-sm btn-outline btn-red-outline" (click)="deleteId = measurement.id">
+                  <i class="fa fa-trash"></i>
+                  {{ 'common.delete' | translate }}
+                </button>
+              </div>
+            </td>
+          </tr>
+          <tr *ngIf="filteredMeasurements.length === 0">
+            <td colspan="5" class="text-center" style="padding: 32px; color: #6b7280;">
+              {{ 'feature.measurement.no_measurements' | translate }}
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- Delete Confirmation Dialog -->
+  <div class="modal-overlay" *ngIf="deleteId !== null" (click)="cancelDelete()">
+    <div class="modal" (click)="$event.stopPropagation()">
+      <h3 class="modal-title">{{ 'feature.measurement.delete_title' | translate }}</h3>
+      <p class="modal-desc">{{ 'feature.measurement.delete_confirm' | translate }}</p>
+      <div class="modal-footer">
+        <button class="btn btn-outline" (click)="cancelDelete()">{{ 'common.cancel' | translate }}</button>
+        <button class="btn btn-red" (click)="confirmDelete()">{{ 'common.delete' | translate }}</button>
+      </div>
+    </div>
+  </div>
+</div>

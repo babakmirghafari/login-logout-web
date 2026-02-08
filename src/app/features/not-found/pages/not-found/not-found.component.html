@@ -1,0 +1,14 @@
+<div class="not-found">
+  <div class="not-found-content">
+    <div class="icon-wrapper">
+      <i class="fa fa-triangle-exclamation"></i>
+    </div>
+    <h1 class="error-code">404</h1>
+    <h2 class="error-title">{{ 'common.page_not_found' | translate }}</h2>
+    <p class="error-desc">{{ 'common.page_not_found_desc' | translate }}</p>
+    <button class="btn btn-blue" (click)="goHome()">
+      <i class="fa fa-house"></i>
+      {{ 'common.go_home' | translate }}
+    </button>
+  </div>
+</div>

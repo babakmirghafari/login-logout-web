@@ -1,0 +1,58 @@
+.coding-pattern {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.card-info {
+  background-color: #eff6ff;
+}
+
+.card-title-sm {
+  font-size: 16px;
+}
+
+.font-mono {
+  font-family: ui-monospace, 'SFMono-Regular', 'Menlo', 'Monaco', 'Consolas', monospace;
+}
+
+.text-muted {
+  color: #6b7280;
+}
+
+.info-list {
+  p {
+    font-size: 14px;
+    color: #374151;
+    margin-bottom: 8px;
+  }
+
+  .example-text {
+    font-size: 12px;
+    color: #1e40af;
+    padding-top: 8px;
+  }
+}
+
+.dialog-body {
+  margin: 16px 0;
+}
+
+.required {
+  color: #ef4444;
+}
+
+.badge-blue-solid {
+  background-color: #2563eb;
+  color: #fff;
+  padding: 2px 10px;
+  border-radius: 9999px;
+  font-size: 12px;
+}
+
+.preview-examples {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}

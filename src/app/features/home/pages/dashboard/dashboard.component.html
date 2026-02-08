@@ -1,0 +1,35 @@
+<div class="dashboard">
+  <div class="page-header">
+    <h2 class="page-title">{{ 'feature.dashboard.page_title' | translate }}</h2>
+    <p class="page-desc">{{ 'feature.dashboard.page_desc' | translate }}</p>
+  </div>
+
+  <div class="stats-grid">
+    <div class="stat-card" *ngFor="let stat of stats">
+      <div class="stat-header">
+        <span class="stat-label">{{ stat.titleKey | translate }}</span>
+        <div class="stat-icon-wrapper" [ngClass]="stat.color">
+          <i class="fa {{ stat.icon }} stat-icon"></i>
+        </div>
+      </div>
+      <div class="stat-value">{{ stat.valueKey | translate }}</div>
+      <p class="stat-desc">{{ stat.descKey | translate }}</p>
+    </div>
+  </div>
+
+  <div class="activity-card">
+    <div class="activity-header">
+      <h3 class="activity-title">{{ 'feature.dashboard.recent_activity' | translate }}</h3>
+      <p class="activity-subtitle">{{ 'feature.dashboard.recent_activity_desc' | translate }}</p>
+    </div>
+    <div class="activity-list">
+      <div class="activity-item" *ngFor="let item of activities">
+        <div>
+          <p class="activity-item-title">{{ 'feature.dashboard.activity_item' | translate }} {{ item }}</p>
+          <p class="activity-item-desc">{{ 'feature.dashboard.activity_desc' | translate }}</p>
+        </div>
+        <span class="activity-time">{{ item }}{{ 'feature.dashboard.hours_ago' | translate }}</span>
+      </div>
+    </div>
+  </div>
+</div>

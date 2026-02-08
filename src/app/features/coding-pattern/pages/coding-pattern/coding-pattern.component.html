@@ -1,0 +1,213 @@
+<div class="coding-pattern">
+  <div class="page-header">
+    <h2 class="page-title">{{ 'feature.coding_pattern.page_title' | translate }}</h2>
+    <p class="page-desc">{{ 'feature.coding_pattern.page_desc' | translate }}</p>
+  </div>
+
+  <!-- Success Banner -->
+  <div class="success-banner" *ngIf="isSaved">
+    <i class="fa fa-circle-check"></i>
+    <div>
+      <p class="banner-title">{{ 'feature.coding_pattern.updated_success' | translate }}</p>
+      <p class="banner-desc">{{ 'feature.coding_pattern.updated_success_desc' | translate }}</p>
+    </div>
+  </div>
+
+  <!-- Statistics -->
+  <div class="stats-grid-3">
+    <div class="stat-card">
+      <div class="stat-header">
+        <span class="stat-label">{{ 'feature.coding_pattern.total_patterns' | translate }}</span>
+        <div class="stat-icon-wrapper bg-blue">
+          <i class="fa fa-code"></i>
+        </div>
+      </div>
+      <div class="stat-value">{{ patterns.length }}</div>
+    </div>
+
+    <div class="stat-card">
+      <div class="stat-header">
+        <span class="stat-label">{{ 'feature.coding_pattern.configured_forms' | translate }}</span>
+        <div class="stat-icon-wrapper bg-green">
+          <i class="fa fa-file-lines"></i>
+        </div>
+      </div>
+      <div class="stat-value">{{ patterns.length }}</div>
+    </div>
+
+    <div class="stat-card">
+      <div class="stat-header">
+        <span class="stat-label">{{ 'feature.coding_pattern.active_patterns' | translate }}</span>
+        <div class="stat-icon-wrapper bg-purple">
+          <i class="fa fa-gear"></i>
+        </div>
+      </div>
+      <div class="stat-value">{{ patterns.length }}</div>
+    </div>
+  </div>
+
+  <!-- Patterns Table -->
+  <div class="card">
+    <div class="card-header">
+      <div>
+        <h3 class="card-title">{{ 'feature.coding_pattern.form_coding_patterns' | translate }}</h3>
+        <p class="card-desc">{{ 'feature.coding_pattern.form_coding_patterns_desc' | translate }}</p>
+      </div>
+    </div>
+    <div class="card-content">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>{{ 'feature.coding_pattern.form_name' | translate }}</th>
+            <th>{{ 'feature.coding_pattern.prefix' | translate }}</th>
+            <th>{{ 'feature.coding_pattern.separator' | translate }}</th>
+            <th>{{ 'feature.coding_pattern.digit_length' | translate }}</th>
+            <th>{{ 'feature.coding_pattern.start_number' | translate }}</th>
+            <th>{{ 'feature.coding_pattern.example' | translate }}</th>
+            <th class="text-right">{{ 'common.actions' | translate }}</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let pattern of patterns">
+            <td class="font-medium">{{ pattern.formName }}</td>
+            <td><span class="badge badge-outline font-mono">{{ pattern.prefix }}</span></td>
+            <td><span class="font-mono text-muted">{{ pattern.separator || '(none)' }}</span></td>
+            <td>{{ pattern.digitLength }} {{ 'feature.coding_pattern.digits' | translate }}</td>
+            <td>{{ pattern.startNumber }}</td>
+            <td><span class="badge badge-blue font-mono">{{ pattern.example }}</span></td>
+            <td class="text-right">
+              <button class="btn btn-sm btn-outline btn-blue-outline" (click)="handleEdit(pattern)">
+                <i class="fa fa-pen"></i>
+                {{ 'common.edit' | translate }}
+              </button>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- Info Card -->
+  <div class="card card-info">
+    <div class="card-header">
+      <h3 class="card-title card-title-sm">{{ 'feature.coding_pattern.how_it_works' | translate }}</h3>
+    </div>
+    <div class="card-content">
+      <div class="info-list">
+        <p><strong>{{ 'feature.coding_pattern.prefix' | translate }}:</strong> {{ 'feature.coding_pattern.prefix_desc' | translate }}</p>
+        <p><strong>{{ 'feature.coding_pattern.separator' | translate }}:</strong> {{ 'feature.coding_pattern.separator_desc' | translate }}</p>
+        <p><strong>{{ 'feature.coding_pattern.digit_length' | translate }}:</strong> {{ 'feature.coding_pattern.digit_length_desc' | translate }}</p>
+        <p><strong>{{ 'feature.coding_pattern.start_number' | translate }}:</strong> {{ 'feature.coding_pattern.start_number_desc' | translate }}</p>
+        <p class="example-text"><strong>{{ 'feature.coding_pattern.example' | translate }}:</strong> {{ 'feature.coding_pattern.example_desc' | translate }}</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Edit Dialog -->
+  <div class="modal-overlay" *ngIf="showDialog" (click)="handleCancel()">
+    <div class="modal modal-lg" (click)="$event.stopPropagation()">
+      <h3 class="modal-title">{{ 'feature.coding_pattern.edit_title' | translate }}</h3>
+      <p class="modal-desc">{{ 'feature.coding_pattern.edit_desc' | translate }} {{ editingPattern?.formName }}</p>
+
+      <div *ngIf="editingPattern" class="dialog-body">
+        <div class="form-grid-2">
+          <!-- Prefix -->
+          <div class="form-group">
+            <label class="form-label">
+              {{ 'feature.coding_pattern.prefix' | translate }} <span class="required">*</span>
+            </label>
+            <input
+              type="text"
+              class="form-input font-mono"
+              [ngClass]="{'error': errors.prefix}"
+              [placeholder]="'feature.coding_pattern.prefix_placeholder' | translate"
+              [ngModel]="editingPattern.prefix"
+              (ngModelChange)="handleInputChange('prefix', $event.toUpperCase())"
+            />
+            <p *ngIf="errors.prefix" class="input-error">{{ errors.prefix }}</p>
+            <p class="input-hint">{{ 'feature.coding_pattern.prefix_hint' | translate }}</p>
+          </div>
+
+          <!-- Separator -->
+          <div class="form-group">
+            <label class="form-label">{{ 'feature.coding_pattern.separator' | translate }}</label>
+            <select
+              class="form-select"
+              [ngModel]="getSeparatorValue()"
+              (ngModelChange)="handleSeparatorChange($event)"
+            >
+              <option *ngFor="let opt of separatorOptions" [value]="opt.value">{{ opt.label }}</option>
+            </select>
+            <p class="input-hint">{{ 'feature.coding_pattern.separator_hint' | translate }}</p>
+          </div>
+
+          <!-- Digit Length -->
+          <div class="form-group">
+            <label class="form-label">
+              {{ 'feature.coding_pattern.digit_length' | translate }} <span class="required">*</span>
+            </label>
+            <input
+              type="number"
+              class="form-input"
+              [ngClass]="{'error': errors.digitLength}"
+              min="1"
+              max="10"
+              [ngModel]="editingPattern.digitLength"
+              (ngModelChange)="handleInputChange('digitLength', $event)"
+            />
+            <p *ngIf="errors.digitLength" class="input-error">{{ errors.digitLength }}</p>
+            <p class="input-hint">{{ 'feature.coding_pattern.digit_length_hint' | translate }}</p>
+          </div>
+
+          <!-- Start Number -->
+          <div class="form-group">
+            <label class="form-label">
+              {{ 'feature.coding_pattern.start_number' | translate }} <span class="required">*</span>
+            </label>
+            <input
+              type="number"
+              class="form-input"
+              [ngClass]="{'error': errors.startNumber}"
+              min="0"
+              [ngModel]="editingPattern.startNumber"
+              (ngModelChange)="handleInputChange('startNumber', $event)"
+            />
+            <p *ngIf="errors.startNumber" class="input-error">{{ errors.startNumber }}</p>
+            <p class="input-hint">{{ 'feature.coding_pattern.start_number_hint' | translate }}</p>
+          </div>
+        </div>
+
+        <!-- Description -->
+        <div class="form-group">
+          <label class="form-label">{{ 'feature.coding_pattern.pattern_description' | translate }}</label>
+          <input
+            type="text"
+            class="form-input"
+            [placeholder]="'feature.coding_pattern.description_placeholder' | translate"
+            [ngModel]="editingPattern.description"
+            (ngModelChange)="handleInputChange('description', $event)"
+          />
+          <p class="input-hint">{{ 'feature.coding_pattern.description_hint' | translate }}</p>
+        </div>
+
+        <!-- Live Preview -->
+        <div class="preview-card">
+          <p class="preview-title">{{ 'feature.coding_pattern.live_preview' | translate }}</p>
+          <div class="preview-examples">
+            <span class="preview-label">{{ 'feature.coding_pattern.example_codes' | translate }}</span>
+            <span class="badge badge-blue-solid font-mono" *ngFor="let ex of getPreviewExamples()">{{ ex }}</span>
+            <span class="text-muted">...</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="modal-footer">
+        <button class="btn btn-outline" (click)="handleCancel()">{{ 'common.cancel' | translate }}</button>
+        <button class="btn btn-blue" (click)="handleSave()">
+          <i class="fa fa-save"></i>
+          {{ 'feature.coding_pattern.save_pattern' | translate }}
+        </button>
+      </div>
+    </div>
+  </div>
+</div>

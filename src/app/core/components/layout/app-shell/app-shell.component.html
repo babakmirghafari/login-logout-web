@@ -1,0 +1,29 @@
+<div class="app-shell">
+  <app-menu></app-menu>
+
+  <main class="main-content">
+    <!-- Header -->
+    <header class="header">
+      <div class="header-inner">
+        <div class="header-left">
+          <h1 class="header-title">{{ pageTitle | translate }}</h1>
+          <p class="header-subtitle" *ngIf="pageSubtitle">{{ pageSubtitle | translate }}</p>
+        </div>
+        <div class="header-right">
+          <button class="user-btn" (click)="navigateToProfile()">
+            <i class="fa fa-user-circle user-icon"></i>
+            <div class="user-info">
+              <p class="user-name">{{ 'common.john_doe' | translate }}</p>
+              <p class="user-role">{{ 'common.admin' | translate }}</p>
+            </div>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Content -->
+    <div [class.content-area]="!isAiChat" [class.content-area-full]="isAiChat">
+      <router-outlet></router-outlet>
+    </div>
+  </main>
+</div>

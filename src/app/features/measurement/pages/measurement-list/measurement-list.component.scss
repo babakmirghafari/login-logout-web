@@ -1,0 +1,11 @@
+.measurement-list {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.table-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}

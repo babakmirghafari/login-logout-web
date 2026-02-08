@@ -1,0 +1,261 @@
+<div class="email-config">
+  <div class="page-header">
+    <h2 class="page-title">{{ 'feature.email_config.page_title' | translate }}</h2>
+    <p class="page-desc">{{ 'feature.email_config.page_desc' | translate }}</p>
+  </div>
+
+  <!-- Success Banner -->
+  <div class="success-banner" *ngIf="isSaved">
+    <i class="fa fa-circle-check"></i>
+    <div>
+      <p class="banner-title">{{ 'feature.email_config.config_saved' | translate }}</p>
+      <p class="banner-desc">{{ 'feature.email_config.config_saved_desc' | translate }}</p>
+    </div>
+  </div>
+
+  <div class="config-grid">
+    <!-- SMTP Server Settings -->
+    <div class="card">
+      <div class="card-header">
+        <div class="card-icon bg-blue">
+          <i class="fa fa-server"></i>
+        </div>
+        <div>
+          <h3 class="card-title">{{ 'feature.email_config.smtp_server' | translate }}</h3>
+          <p class="card-desc">{{ 'feature.email_config.smtp_server_desc' | translate }}</p>
+        </div>
+      </div>
+      <div class="card-content">
+        <div class="form-group">
+          <label class="form-label">{{ 'feature.email_config.smtp_host' | translate }}</label>
+          <input
+            type="text"
+            class="form-input"
+            [ngClass]="{'error': errors['smtpHost']}"
+            [placeholder]="'feature.email_config.smtp_host_placeholder' | translate"
+            [ngModel]="config.smtpHost"
+            (ngModelChange)="handleInputChange('smtpHost', $event)"
+          />
+          <p *ngIf="errors['smtpHost']" class="input-error">{{ errors['smtpHost'] }}</p>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">{{ 'feature.email_config.smtp_port' | translate }}</label>
+          <input
+            type="text"
+            class="form-input"
+            [ngClass]="{'error': errors['smtpPort']}"
+            [placeholder]="'feature.email_config.smtp_port_placeholder' | translate"
+            [ngModel]="config.smtpPort"
+            (ngModelChange)="handleInputChange('smtpPort', $event)"
+          />
+          <p *ngIf="errors['smtpPort']" class="input-error">{{ errors['smtpPort'] }}</p>
+          <p class="input-hint">{{ 'feature.email_config.smtp_port_hint' | translate }}</p>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">{{ 'feature.email_config.encryption' | translate }}</label>
+          <select
+            class="form-select"
+            [ngModel]="config.encryption"
+            (ngModelChange)="handleInputChange('encryption', $event)"
+          >
+            <option value="none">{{ 'feature.email_config.encryption_none' | translate }}</option>
+            <option value="tls">{{ 'feature.email_config.encryption_tls' | translate }}</option>
+            <option value="ssl">{{ 'feature.email_config.encryption_ssl' | translate }}</option>
+          </select>
+        </div>
+      </div>
+    </div>
+
+    <!-- Authentication -->
+    <div class="card">
+      <div class="card-header">
+        <div class="card-icon bg-purple">
+          <i class="fa fa-key"></i>
+        </div>
+        <div>
+          <h3 class="card-title">{{ 'feature.email_config.authentication' | translate }}</h3>
+          <p class="card-desc">{{ 'feature.email_config.authentication_desc' | translate }}</p>
+        </div>
+      </div>
+      <div class="card-content">
+        <div class="form-group">
+          <label class="form-label">{{ 'feature.email_config.username' | translate }}</label>
+          <div class="input-wrapper">
+            <i class="fa fa-user input-icon-left"></i>
+            <input
+              type="text"
+              class="form-input input-with-icon"
+              [ngClass]="{'error': errors['username']}"
+              [placeholder]="'feature.email_config.username_placeholder' | translate"
+              [ngModel]="config.username"
+              (ngModelChange)="handleInputChange('username', $event)"
+            />
+          </div>
+          <p *ngIf="errors['username']" class="input-error">{{ errors['username'] }}</p>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">{{ 'feature.email_config.password' | translate }}</label>
+          <div class="input-wrapper">
+            <i class="fa fa-lock input-icon-left"></i>
+            <input
+              type="password"
+              class="form-input input-with-icon"
+              [ngClass]="{'error': errors['password']}"
+              [placeholder]="'feature.email_config.password_placeholder' | translate"
+              [ngModel]="config.password"
+              (ngModelChange)="handleInputChange('password', $event)"
+            />
+          </div>
+          <p *ngIf="errors['password']" class="input-error">{{ errors['password'] }}</p>
+          <p class="input-hint">{{ 'feature.email_config.password_hint' | translate }}</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Sender Information -->
+    <div class="card">
+      <div class="card-header">
+        <div class="card-icon bg-green">
+          <i class="fa fa-envelope"></i>
+        </div>
+        <div>
+          <h3 class="card-title">{{ 'feature.email_config.sender_info' | translate }}</h3>
+          <p class="card-desc">{{ 'feature.email_config.sender_info_desc' | translate }}</p>
+        </div>
+      </div>
+      <div class="card-content">
+        <div class="form-group">
+          <label class="form-label">{{ 'feature.email_config.from_email' | translate }}</label>
+          <input
+            type="email"
+            class="form-input"
+            [ngClass]="{'error': errors['fromEmail']}"
+            [placeholder]="'feature.email_config.from_email_placeholder' | translate"
+            [ngModel]="config.fromEmail"
+            (ngModelChange)="handleInputChange('fromEmail', $event)"
+          />
+          <p *ngIf="errors['fromEmail']" class="input-error">{{ errors['fromEmail'] }}</p>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">{{ 'feature.email_config.from_name' | translate }}</label>
+          <input
+            type="text"
+            class="form-input"
+            [ngClass]="{'error': errors['fromName']}"
+            [placeholder]="'feature.email_config.from_name_placeholder' | translate"
+            [ngModel]="config.fromName"
+            (ngModelChange)="handleInputChange('fromName', $event)"
+          />
+          <p *ngIf="errors['fromName']" class="input-error">{{ errors['fromName'] }}</p>
+          <p class="input-hint">{{ 'feature.email_config.from_name_hint' | translate }}</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Test Email -->
+    <div class="card">
+      <div class="card-header">
+        <div class="card-icon bg-orange">
+          <i class="fa fa-paper-plane"></i>
+        </div>
+        <div>
+          <h3 class="card-title">{{ 'feature.email_config.test_config' | translate }}</h3>
+          <p class="card-desc">{{ 'feature.email_config.test_config_desc' | translate }}</p>
+        </div>
+      </div>
+      <div class="card-content">
+        <div class="form-group">
+          <label class="form-label">{{ 'feature.email_config.test_email' | translate }}</label>
+          <input
+            type="email"
+            class="form-input"
+            [placeholder]="'feature.email_config.test_email_placeholder' | translate"
+            [(ngModel)]="testEmail"
+          />
+        </div>
+
+        <button
+          class="btn btn-blue full-width"
+          (click)="handleTestEmail()"
+          [disabled]="isTesting"
+        >
+          <i *ngIf="!isTesting" class="fa fa-paper-plane"></i>
+          <i *ngIf="isTesting" class="fa fa-spinner fa-spin"></i>
+          {{ (isTesting ? 'feature.email_config.sending_test' : 'feature.email_config.send_test') | translate }}
+        </button>
+
+        <div *ngIf="testResult" class="test-result" [ngClass]="testResult === 'success' ? 'test-success' : 'test-error'">
+          <i [ngClass]="testResult === 'success' ? 'fa fa-circle-check text-green' : 'fa fa-circle-exclamation text-red'"></i>
+          <div>
+            <p class="test-result-title">{{ (testResult === 'success' ? 'common.success' : 'common.error') | translate }}</p>
+            <p class="test-result-message">{{ testMessage }}</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Configuration Examples -->
+  <div class="card card-info">
+    <div class="card-header">
+      <h3 class="card-title card-title-sm">{{ 'feature.email_config.config_examples' | translate }}</h3>
+    </div>
+    <div class="card-content">
+      <div class="config-examples">
+        <div class="example-item">
+          <p class="example-title">{{ 'feature.email_config.gmail' | translate }}</p>
+          <p class="example-detail">{{ 'feature.email_config.gmail_host' | translate }}</p>
+          <p class="example-detail">{{ 'feature.email_config.gmail_port' | translate }}</p>
+          <p class="example-detail">{{ 'feature.email_config.gmail_note' | translate }}</p>
+        </div>
+        <div class="example-item">
+          <p class="example-title">{{ 'feature.email_config.outlook' | translate }}</p>
+          <p class="example-detail">{{ 'feature.email_config.outlook_host' | translate }}</p>
+          <p class="example-detail">{{ 'feature.email_config.outlook_port' | translate }}</p>
+          <p class="example-detail">{{ 'feature.email_config.outlook_note' | translate }}</p>
+        </div>
+        <div class="example-item">
+          <p class="example-title">{{ 'feature.email_config.custom' | translate }}</p>
+          <p class="example-detail">{{ 'feature.email_config.custom_host' | translate }}</p>
+          <p class="example-detail">{{ 'feature.email_config.custom_port' | translate }}</p>
+          <p class="example-detail">{{ 'feature.email_config.custom_note' | translate }}</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Action Buttons -->
+  <div class="actions-bar">
+    <button class="btn btn-outline" (click)="handleReset()">{{ 'common.reset' | translate }}</button>
+    <button class="btn btn-blue" (click)="handleSave()">
+      <i class="fa fa-circle-check"></i>
+      {{ 'feature.email_config.save_config' | translate }}
+    </button>
+  </div>
+
+  <!-- Save Confirmation Dialog -->
+  <div class="modal-overlay" *ngIf="showSaveDialog" (click)="showSaveDialog = false">
+    <div class="modal" (click)="$event.stopPropagation()">
+      <h3 class="modal-title">{{ 'feature.email_config.save_confirm_title' | translate }}</h3>
+      <p class="modal-desc">{{ 'feature.email_config.save_confirm_desc' | translate }}</p>
+
+      <div class="config-summary">
+        <p><strong>SMTP Host:</strong> {{ config.smtpHost }}</p>
+        <p><strong>Port:</strong> {{ config.smtpPort }} ({{ config.encryption | uppercase }})</p>
+        <p><strong>Username:</strong> {{ config.username }}</p>
+        <p><strong>From:</strong> {{ config.fromName }} &lt;{{ config.fromEmail }}&gt;</p>
+      </div>
+
+      <p class="save-note">{{ 'feature.email_config.save_confirm_note' | translate }}</p>
+
+      <div class="modal-footer">
+        <button class="btn btn-outline" (click)="showSaveDialog = false">{{ 'common.cancel' | translate }}</button>
+        <button class="btn btn-blue" (click)="confirmSave()">{{ 'feature.email_config.save_config' | translate }}</button>
+      </div>
+    </div>
+  </div>
+</div>

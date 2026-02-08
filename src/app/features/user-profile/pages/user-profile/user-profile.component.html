@@ -1,0 +1,133 @@
+<div class="user-profile">
+  <div class="page-header">
+    <h2 class="page-title">{{ 'feature.user_profile.page_title' | translate }}</h2>
+    <p class="page-desc">{{ 'feature.user_profile.page_desc' | translate }}</p>
+  </div>
+
+  <div class="profile-grid">
+    <!-- Profile Information -->
+    <div class="card">
+      <div class="card-header">
+        <div class="card-icon bg-blue"><i class="fa fa-user"></i></div>
+        <div>
+          <h3 class="card-title">{{ 'feature.user_profile.profile_info' | translate }}</h3>
+          <p class="card-desc">{{ 'feature.user_profile.profile_info_desc' | translate }}</p>
+        </div>
+      </div>
+      <div class="card-content">
+        <div class="form-group">
+          <label class="form-label">{{ 'feature.user_profile.username' | translate }}</label>
+          <input type="text" class="form-input disabled" [value]="username" disabled />
+          <p class="input-hint">{{ 'feature.user_profile.username_hint' | translate }}</p>
+        </div>
+        <div class="form-group">
+          <label class="form-label">{{ 'feature.user_profile.first_name' | translate }}</label>
+          <input type="text" class="form-input" [(ngModel)]="firstName" [placeholder]="'feature.user_profile.first_name_placeholder' | translate" />
+        </div>
+        <div class="form-group">
+          <label class="form-label">{{ 'feature.user_profile.last_name' | translate }}</label>
+          <input type="text" class="form-input" [(ngModel)]="lastName" [placeholder]="'feature.user_profile.last_name_placeholder' | translate" />
+        </div>
+        <div class="form-group">
+          <label class="form-label">{{ 'feature.user_profile.email' | translate }}</label>
+          <input type="email" class="form-input" [(ngModel)]="email" [placeholder]="'feature.user_profile.email_placeholder' | translate" />
+        </div>
+        <div class="form-group">
+          <label class="form-label">{{ 'feature.user_profile.phone' | translate }}</label>
+          <input type="tel" class="form-input" [(ngModel)]="phone" [placeholder]="'feature.user_profile.phone_placeholder' | translate" />
+        </div>
+        <button class="btn btn-blue full-width">{{ 'feature.user_profile.save_changes' | translate }}</button>
+      </div>
+    </div>
+
+    <!-- Right column -->
+    <div class="right-column">
+      <!-- Change Password -->
+      <div class="card">
+        <div class="card-header">
+          <div class="card-icon bg-purple"><i class="fa fa-lock"></i></div>
+          <div>
+            <h3 class="card-title">{{ 'feature.user_profile.change_password' | translate }}</h3>
+            <p class="card-desc">{{ 'feature.user_profile.change_password_desc' | translate }}</p>
+          </div>
+        </div>
+        <div class="card-content">
+          <div class="form-group">
+            <label class="form-label">{{ 'feature.user_profile.current_password' | translate }}</label>
+            <input type="password" class="form-input" [placeholder]="'feature.user_profile.current_password_placeholder' | translate" />
+          </div>
+          <div class="form-group">
+            <label class="form-label">{{ 'feature.user_profile.new_password' | translate }}</label>
+            <input type="password" class="form-input" [placeholder]="'feature.user_profile.new_password_placeholder' | translate" />
+          </div>
+          <div class="form-group">
+            <label class="form-label">{{ 'feature.user_profile.confirm_password' | translate }}</label>
+            <input type="password" class="form-input" [placeholder]="'feature.user_profile.confirm_password_placeholder' | translate" />
+          </div>
+          <button class="btn btn-purple full-width">{{ 'feature.user_profile.update_password' | translate }}</button>
+        </div>
+      </div>
+
+      <!-- Account Activity -->
+      <div class="card">
+        <div class="card-header">
+          <div class="card-icon bg-green"><i class="fa fa-calendar"></i></div>
+          <div>
+            <h3 class="card-title">{{ 'feature.user_profile.account_activity' | translate }}</h3>
+            <p class="card-desc">{{ 'feature.user_profile.account_activity_desc' | translate }}</p>
+          </div>
+        </div>
+        <div class="card-content">
+          <div class="info-row">
+            <span class="info-label">{{ 'feature.user_profile.last_login' | translate }}</span>
+            <span class="info-value">{{ 'feature.user_profile.last_login_value' | translate }}</span>
+          </div>
+          <div class="info-row">
+            <span class="info-label">{{ 'feature.user_profile.login_ip' | translate }}</span>
+            <span class="info-value">{{ 'feature.user_profile.login_ip_value' | translate }}</span>
+          </div>
+          <div class="info-row">
+            <span class="info-label">{{ 'feature.user_profile.account_created' | translate }}</span>
+            <span class="info-value">{{ 'feature.user_profile.account_created_value' | translate }}</span>
+          </div>
+          <div class="info-row">
+            <span class="info-label">{{ 'feature.user_profile.last_password_change' | translate }}</span>
+            <span class="info-value">{{ 'feature.user_profile.last_password_change_value' | translate }}</span>
+          </div>
+          <div class="info-row">
+            <span class="info-label">{{ 'feature.user_profile.account_status' | translate }}</span>
+            <span class="badge badge-green">{{ 'common.active' | translate }}</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <hr class="separator" />
+
+  <!-- Role & Permissions -->
+  <div class="card">
+    <div class="card-header">
+      <div>
+        <h3 class="card-title">{{ 'feature.user_profile.role_permissions' | translate }}</h3>
+        <p class="card-desc">{{ 'feature.user_profile.role_permissions_desc' | translate }}</p>
+      </div>
+    </div>
+    <div class="card-content">
+      <div class="role-grid">
+        <div class="role-item">
+          <p class="role-label">{{ 'feature.user_profile.role' | translate }}</p>
+          <p class="role-value">{{ 'feature.user_profile.role_value' | translate }}</p>
+        </div>
+        <div class="role-item">
+          <p class="role-label">{{ 'feature.user_profile.department' | translate }}</p>
+          <p class="role-value">{{ 'feature.user_profile.department_value' | translate }}</p>
+        </div>
+        <div class="role-item">
+          <p class="role-label">{{ 'feature.user_profile.employee_id' | translate }}</p>
+          <p class="role-value">{{ 'feature.user_profile.employee_id_value' | translate }}</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

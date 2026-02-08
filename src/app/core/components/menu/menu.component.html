@@ -1,0 +1,50 @@
+<aside class="sidebar">
+  <div class="sidebar-header">
+    <img src="assets/images/logo.png" alt="Logo" class="sidebar-logo" />
+    <h1 class="sidebar-title">{{ 'common.maintenance' | translate }}</h1>
+  </div>
+
+  <nav class="sidebar-nav">
+    <ng-container *ngFor="let item of menuItems">
+      <!-- Simple menu item (no children) -->
+      <a
+        *ngIf="!item.children"
+        [routerLink]="item.route"
+        routerLinkActive="active"
+        class="menu-item"
+      >
+        <i class="fa {{ item.icon }} menu-icon"></i>
+        <span>{{ item.translationKey | translate }}</span>
+      </a>
+
+      <!-- Accordion menu item (with children) -->
+      <div *ngIf="item.children" class="menu-group">
+        <div class="menu-item accordion-trigger" (click)="toggleExpanded(item.id)">
+          <div class="menu-item-content">
+            <i class="fa {{ item.icon }} menu-icon"></i>
+            <span>{{ item.translationKey | translate }}</span>
+          </div>
+          <i class="fa fa-chevron-down accordion-arrow" [class.rotated]="isExpanded(item.id)"></i>
+        </div>
+        <div class="accordion-content" [class.expanded]="isExpanded(item.id)">
+          <a
+            *ngFor="let child of item.children"
+            [routerLink]="child.route"
+            routerLinkActive="active"
+            class="menu-subitem"
+          >
+            <i class="fa {{ child.icon }} submenu-icon"></i>
+            {{ child.translationKey | translate }}
+          </a>
+        </div>
+      </div>
+    </ng-container>
+  </nav>
+
+  <div class="sidebar-footer">
+    <button class="logout-btn" (click)="logout()">
+      <i class="fa fa-sign-out-alt logout-icon"></i>
+      {{ 'common.logout' | translate }}
+    </button>
+  </div>
+</aside>

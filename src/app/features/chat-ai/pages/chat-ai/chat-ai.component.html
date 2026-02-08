@@ -1,0 +1,102 @@
+<div class="chat-ai">
+  <!-- Chat Messages Area -->
+  <div class="messages-area">
+    <div *ngFor="let message of messages" class="message-row" [ngClass]="message.role === 'user' ? 'message-right' : 'message-left'">
+      <div class="message-bubble" [ngClass]="message.role === 'user' ? 'bubble-user' : 'bubble-assistant'">
+
+        <!-- User message -->
+        <p *ngIf="message.role === 'user'" class="message-text">{{ message.content }}</p>
+
+        <!-- Assistant message -->
+        <div *ngIf="message.role === 'assistant'" class="assistant-content">
+          <!-- Reasoning -->
+          <div *ngIf="message.reasoning" class="section">
+            <div class="section-header">
+              <i class="fa fa-lightbulb text-yellow"></i>
+              <h4 class="section-title">{{ 'feature.chat_ai.reasoning' | translate }}</h4>
+            </div>
+            <p
+              class="section-text reasoning-text"
+              [attr.dir]="getTextDirection(message.reasoning)"
+              [ngClass]="getTextDirection(message.reasoning) === 'rtl' ? 'border-right' : 'border-left'"
+            >{{ message.reasoning }}</p>
+          </div>
+
+          <!-- Response -->
+          <div *ngIf="message.response" class="section">
+            <div class="section-header">
+              <i class="fa fa-comment-dots text-blue"></i>
+              <h4 class="section-title">{{ 'feature.chat_ai.response' | translate }}</h4>
+            </div>
+            <p class="section-text response-text">{{ message.response }}</p>
+          </div>
+
+          <!-- SQL -->
+          <div *ngIf="message.sql" class="section">
+            <div class="section-header">
+              <i class="fa fa-database text-green"></i>
+              <h4 class="section-title">{{ 'feature.chat_ai.sql_query' | translate }}</h4>
+            </div>
+            <div class="sql-block">
+              <pre class="sql-code">{{ message.sql }}</pre>
+            </div>
+            <button class="btn btn-sm btn-outline copy-btn" (click)="copySQL(message.sql)">
+              <i class="fa fa-copy"></i>
+              {{ 'common.copy_sql' | translate }}
+            </button>
+          </div>
+
+          <!-- Simple content (no reasoning/response) -->
+          <p *ngIf="message.content && !message.reasoning && !message.response" class="message-text-assistant">{{ message.content }}</p>
+
+          <!-- Timestamp -->
+          <p class="timestamp">{{ formatTime(message.timestamp) }}</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Loading Indicator -->
+    <div *ngIf="isLoading" class="message-row message-left">
+      <div class="message-bubble bubble-assistant">
+        <div class="loading-indicator">
+          <i class="fa fa-spinner fa-spin"></i>
+          <span>{{ 'feature.chat_ai.thinking' | translate }}</span>
+        </div>
+      </div>
+    </div>
+
+    <div #messagesEnd></div>
+  </div>
+
+  <!-- Input Area -->
+  <div class="input-area">
+    <form (submit)="onSubmit($event)" class="input-form">
+      <div class="input-container">
+        <button type="button" class="icon-btn">
+          <i class="fa fa-plus"></i>
+        </button>
+        <input
+          #inputRef
+          type="text"
+          [(ngModel)]="input"
+          name="chatInput"
+          (keydown)="onKeyDown($event)"
+          [placeholder]="'feature.chat_ai.input_placeholder' | translate"
+          class="chat-input"
+          [disabled]="isLoading"
+        />
+        <button type="button" class="icon-btn">
+          <i class="fa fa-microphone"></i>
+        </button>
+        <button
+          type="submit"
+          class="send-btn"
+          [disabled]="!input.trim() || isLoading"
+        >
+          <i *ngIf="!isLoading" class="fa fa-paper-plane"></i>
+          <i *ngIf="isLoading" class="fa fa-spinner fa-spin"></i>
+        </button>
+      </div>
+    </form>
+  </div>
+</div>
